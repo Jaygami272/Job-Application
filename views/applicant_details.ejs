@@ -1,0 +1,188 @@
+<html>
+<style>
+    label {
+        font-weight: bold;
+        
+    }
+    
+    table,th,td{
+        border-collapse: collapse;
+        border: 1px solid black;
+    }
+    fieldset{
+        margin-bottom: 5px;
+    }
+</style>
+
+<body style="display: flex;justify-content: center;">
+    <div style="width: 80%;background-color: bisque; padding: 2px;">
+        <fieldset >
+            <legend>Basic Details</legend>
+            <div style="display: flex;">
+                <div style="padding-right: 40%;">
+                    <label>First Name: </label><%=applicants[0].first_name%><br>
+                     <label>Designation: </label> <%=applicants[0].designation%><br>
+                    <label>Address 1: </label><%=applicants[0].address1%><br>
+                     <label>Email: </label><%=applicants[0].email%><br>
+                     <label>Country: </label><%=applicants[0].country_name%><br>
+                      <label>State: </label><%=applicants[0].state_name%><br>
+                       <label>Date of birth: </label><%=applicants[0].date_of_birth%><br>
+                </div>
+                <div>
+                    <label>Last Name: </label> <%=applicants[0].last_name%><br>
+                    <label>Gender: </label><%=applicants[0].gender%><br>
+                     <label>Address 2: </label><%=applicants[0].address2%><br>
+                      <label>Phone no: </label><%=applicants[0].phone_no%><br>
+                       <label>City: </label><%=applicants[0].city_name%><br>
+                       <label>Pin code: </label><%=applicants[0].zip_code%><br>
+                       <label>Relationship Status: </label><%=applicants[0].relationship_status%><br>
+                </div>
+            </div>
+        </fieldset>
+
+         <fieldset>
+            <legend>Education Details</legend>
+            <div style="display: flex;justify-content: center;">
+               <table>
+                <tr>
+                    <th>Course Name</th>
+                    <th>University/Board</th>
+                    <th>Passing year</th>
+                    <th>Percentage</th>
+                </tr>
+                <%educations.forEach(edu=>{%>
+                    <tr>
+                        <td><%=edu.course_name%></td>
+                        <td><%=edu.university_board%></td>
+                        <td><%=edu.passing_year%></td>
+                        <td><%=edu.percentage%></td>
+                    </tr>
+                <%})%>
+               </table>
+            </div>
+        </fieldset>
+
+         <fieldset>
+            <legend>Work Experience Details</legend>
+            <div style="display: flex;justify-content: center;">
+               <table>
+                <tr>
+                    <th>Company Name</th>
+                    <th>Designation</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                </tr>
+                <%experience.forEach(exp=>{%>
+                    <tr>
+                        <td><%=exp.company_name%></td>
+                        <td><%=exp.designation%></td>
+                        <td><%=exp.from_date%></td>
+                        <td><%=exp.to_date%></td>
+                    </tr>
+                <%})%>
+               </table>
+            </div>
+        </fieldset>
+
+         <fieldset>
+            <legend>Languages Known</legend>
+            <div style="display: flex;justify-content: center;">
+               <table>
+                <tr>
+                    <th>Language Name</th>
+                    <th>Read</th>
+                    <th>Write</th>
+                    <th>Speak</th>
+                </tr>
+                <%languages.forEach(lang=>{%>
+                    <tr>
+                        <td><%=lang.language_name%></td>
+                        <% if(lang.read_language==true){ %>
+                        <td>Yes</td>
+                        <% }else{%>
+                            <td>No</td>
+                       <% } %>
+
+                        <% if(lang.write_language==true){ %>
+                        <td>Yes</td>
+                        <% }else{%>
+                            <td>No</td>
+                       <% } %>
+                        
+                        <% if(lang.speak_language==true){ %>
+                        <td>Yes</td>
+                        <% }else{%>
+                            <td>No</td>
+                       <% } %>
+
+                    </tr>
+                <%})%>
+               </table>
+            </div>
+        </fieldset>
+
+          <fieldset>
+            <legend>Technology Known</legend>
+            <div style="display: flex;justify-content: center;">
+               <table>
+                <tr>
+                    <th>Technology Name</th>
+                    <th>level</th>
+                </tr>
+                <%technology.forEach(tech=>{%>
+                    <tr>
+                        <td><%=tech.technology_name%></td>
+                        <td><%=tech.levels%></td>
+                    </tr>
+                <%})%>
+               </table>
+            </div>
+        </fieldset>
+
+         <fieldset>
+            <legend>References</legend>
+            <div style="display: flex;justify-content: center;">
+               <table>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Contact Number</th>
+                    <th>Relation</th>
+                </tr>
+                <%contact_reference.forEach(cr=>{%>
+                    <tr>
+                        <td><%=cr.full_name%></td>
+                        <td><%=cr.contact_number%></td>
+                         <td><%=cr.relation%></td>
+                    </tr>
+                <%})%>
+               </table>
+            </div>
+        </fieldset>
+
+
+         <fieldset >
+            <legend>Preferances Details</legend>
+            <div style="display: flex;">
+                <div style="padding-right: 40%;">
+                    <label>Prefered Location: </label><%=preferance[0].prefered_location%><br>
+                     <label>Designation: </label> <%=preferance[0].department%><br>
+                    <label>Address 1: </label><%=preferance[0].current_ctc%><br>
+                    
+                </div>
+                <div>
+                    <label>Notice Period </label> <%=preferance[0].notice_period%><br>
+                    <label>Gender: </label><%=preferance[0].expected_ctc%><br>
+                     
+                </div>
+            </div>
+        </fieldset>
+      <div style="width: 100%; display: flex;justify-content: center;">
+        <a href="/viewapplicants"><input type="button" value="Back" id="back" style="width: 100px;height: 30px;"></a>
+      </div>
+       
+
+    </div>
+   
+</body>
+
+</html>

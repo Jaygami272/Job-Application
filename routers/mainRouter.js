@@ -6,8 +6,9 @@ const technology_model=require('../models/technologyModel');
 const countrymodel=require('../models/countryModel');
 const statemodel=require('../models/stateModel');
 const citymodel=require('../models/cityModel');
-
-router.post('/insertapplicant',applicantcontroller.insertapplicants);
+const middleware=require("../middlewares/validate");
+const rules=require("../validationrules/formvalidation");
+router.post('/insertapplicant',rules.validationrules,middleware.validates,applicantcontroller.insertapplicants);
 
 router.post('/editinformation/updateapplicant',applicantcontroller.updateapplicant);
 

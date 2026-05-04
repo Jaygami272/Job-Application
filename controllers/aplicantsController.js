@@ -14,7 +14,7 @@ const citymodel = require('../models/cityModel');
 
 function insertapplicants(req, res) {
 
-    const body = req.body;
+    
     const eductioncount = req.body.coursename;
     const workexpcount = req.body.companyname;
     const referencecount = req.body.referencename;
@@ -70,7 +70,7 @@ function insertapplicants(req, res) {
                 language_parentarray.push(language_childarray);
                 language_childarray = [];
             }
-
+                
             //create 2D array of technology
             for (let m = 0; m < technology.length; m++) {
                 technology_childarray.push(result.insertId, technology[m].technology_id, technology[m].level);

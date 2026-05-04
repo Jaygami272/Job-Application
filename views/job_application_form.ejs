@@ -54,22 +54,24 @@
 
         <label>Country</label>
         <select name="country" id="country" onchange="stateselect()" style="width: 200px">
-          <option value="" disabled selected>Select..</option>
-          
+          <option value="#" disabled selected>Select..</option>
+
           <% country.forEach(c=>{%>
-           
-             <option value="<%=c.country_id%>"><%=c.country_name%></option>
-         <% }) %>
+
+            <option value="<%=c.country_id%>">
+              <%=c.country_name%>
+            </option>
+            <% }) %>
         </select>
 
         <label>State</label>
         <select name="state" id="state" onchange="cityselect()" style="width: 200px">
-          <option value="" selected>Select..</option>
+          <option value="#" selected>Select..</option>
         </select>
 
         <label>City</label>
         <select name="city" id="city" style="width: 200px">
-          <option value="" selected>Select..</option>
+          <option value="#" selected>Select..</option>
         </select><br>
 
         <label>Zip code</label>
@@ -101,7 +103,7 @@
         <input type="button" name="add" id="add" value="Add education" onclick="addeducation()">
         <!-- <input type="button" name="del" id="del" value="Remove education" onclick="removeeducation()"><br> -->
         <div id="education" style="width: 100%;">
-          <div style="width: 100%;"> 
+          <div style="width: 100%;">
             <label>Course Name</label>
             <input type="text" name="coursename[]" id="coursename1">
             <label>University/Board</label>
@@ -153,13 +155,13 @@
                 <label>
                   <%=language.language_name%>
                 </label>
-                <input type="checkbox" name="<%=language.language_name%>read" id="<%=language.language_name%>read"
+                <input type="checkbox"  name="<%=language.language_name%>read" id="<%=language.language_name%>read"
                   disabled>
                 <label>read</label>
-                <input type="checkbox" name="<%=language.language_name%>write" id="<%=language.language_name%>write"
+                <input type="checkbox"  name="<%=language.language_name%>write" id="<%=language.language_name%>write"
                   disabled>
                 <label>write</label>
-                <input type="checkbox" name="<%=language.language_name%>speak" id="<%=language.language_name%>speak"
+                <input type="checkbox"  name="<%=language.language_name%>speak" id="<%=language.language_name%>speak"
                   disabled>
                 <label>speak</label><br>
               </div>
@@ -203,17 +205,22 @@
           </div> -->
           <div id="technologyknow">
             <% technology.forEach(tech=>{%>
-                <div id="techdiv">
-              <input type="checkbox" name="tech" id="<%=tech.technology_name%>tech">
-              <label ><%=tech.technology_name%></label>
-              <label><input type="radio" name="<%=tech.technology_name%>group" value="beginer" id="<%=tech.technology_name%>beginer" disabled>beginer</label>
-              <label><input type="radio" name="<%=tech.technology_name%>group" value="mideator" id="<%=tech.technology_name%>mideator" disabled>mideator</label>
-              <label><input type="radio" name="<%=tech.technology_name%>group" value="expert" id="<%=tech.technology_name%>expert" disabled> expert</label><br>
-            </div>
-           <% })%>
-            
+              <div id="techdiv">
+                <input type="checkbox" name="tech" id="<%=tech.technology_name%>tech">
+                <label>
+                  <%=tech.technology_name%>
+                </label>
+                <label><input type="radio" name="<%=tech.technology_name%>group" value="beginer"
+                    id="<%=tech.technology_name%>beginer" disabled>beginer</label>
+                <label><input type="radio" name="<%=tech.technology_name%>group" value="mideator"
+                    id="<%=tech.technology_name%>mideator" disabled>mideator</label>
+                <label><input type="radio" name="<%=tech.technology_name%>group" value="expert"
+                    id="<%=tech.technology_name%>expert" disabled> expert</label><br>
+              </div>
+              <% })%>
+
           </div>
-            <!-- <div id="techdiv2">
+          <!-- <div id="techdiv2">
               <label>Mysql</label>
               <label><input type="radio" name="radio-group2" value="beginer"> beginer</label>
               <label><input type="radio" name="radio-group2" value="mideator"> mideator</label>
@@ -258,6 +265,7 @@
           <div style="display: flex;">
             <label>Prefered location</label>
             <select name="location" id="location" multiple>
+              <option value="#" selected hidden></option>
               <option value="mumbai">Mumbai</option>
               <option value="ahmedabad">Ahemdabad</option>
               <option value="bengluru">Bengluru</option>
@@ -288,21 +296,25 @@
   <script>
 
     let langarray = JSON.parse('<%-JSON.stringify(result)%>');
-    let languagearray=[];
+    let languagearray = [];
     let techarray = JSON.parse('<%-JSON.stringify(technology)%>');
-    let technologyarray=[];
+    let technologyarray = [];
     let j = 2;
     let i = 2;
     let k = 3;
     let r = 3;
-     const s = JSON.parse('<%-JSON.stringify(result)%>');
+
+    //for language and technologys
+    const s = JSON.parse('<%-JSON.stringify(result)%>');
+    const technologys = JSON.parse('<%-JSON.stringify(technology)%>');
+
+    //check validation's
     function validation() {
       let flname = fname_lnamevalid();
       let desig = false;
       let email = false;
       let phone = false;
       let zip = false;
-      let city = false;
       let dob = false;
       let coursename = false;
       let university = false;
@@ -313,8 +325,12 @@
       let designation = false;
       let fromdate = false;
       let todate = false;
-
-
+      let languagecheck = false;
+      let technologycheck = false;
+      let countrycheck = false;
+      let statecheck = false;
+      let citycheck = false;
+      let locationcheck=false;
 
       if (flname) {
         desig = designationvalid();
@@ -365,85 +381,115 @@
       }
 
       if (fromdate) {
-        check = todatevalid();
+        todate = todatevalid();
       }
 
+      if (todate) {
+        languagecheck = languagevalid();
+        console.log("language="+languagecheck);
+      }
+
+      if(languagecheck){
+        technologycheck = technologyvalid();
+      }
+
+      if(technologycheck){
+        countrycheck=countryvalid();
+       
+      }
+
+      if(countrycheck){
+        statecheck = statevalid();
+      }
+
+      if(statecheck){
+          citycheck=cityvalid();
+      }
+
+      if(citycheck){
+        locationcheck=locationvalid();
+      }
+
+      
       addlangstatus();
       addtechstatus();
+
       
-      return true;
-                     
+      return locationcheck;
+
     }
-    function stateselect(){
-       let cityoption,stateoption;
-      let countryid=document.getElementById('country').value;
+    function stateselect() {
+      let cityoption, stateoption;
+      let countryid = document.getElementById('country').value;
       fetch(`/getstate?country=${countryid}`)
-      .then(function(r){
-        return r.json();
-      }).then(function(state){
-        let statebody=document.getElementById("state");
-        let citybody=document.getElementById("city");
-        citybody.innerHTML="";
-        statebody.innerHTML="";
-        
-            cityoption=document.createElement('option');
-            cityoption.innerText="Select...";
-            cityoption.value="";
-            cityoption.selected=true;
-            cityoption.disabled=true;
+        .then(function (r) {
+          return r.json();
+        }).then(function (state) {
+          let statebody = document.getElementById("state");
+          let citybody = document.getElementById("city");
+          citybody.innerHTML = "";
+          statebody.innerHTML = "";
 
-            stateoption=document.createElement('option');
-            stateoption.innerText="Select...";
-            stateoption.value="";
-            stateoption.selected=true;
-            stateoption.disabled=true;
-           
-            statebody.appendChild(cityoption);
-             citybody.appendChild(stateoption);
-        state.forEach(s=>{
-          
-            option=document.createElement('option');
-            option.innerText=s.state_name;
-            option.value=s.state_id;
+          cityoption = document.createElement('option');
+          cityoption.innerText = "Select...";
+          cityoption.value = "";
+          cityoption.selected = true;
+          cityoption.disabled = true;
+
+          stateoption = document.createElement('option');
+          stateoption.innerText = "Select...";
+          stateoption.value = "";
+          stateoption.selected = true;
+          stateoption.disabled = true;
+
+          statebody.appendChild(cityoption);
+          citybody.appendChild(stateoption);
+          state.forEach(s => {
+
+            option = document.createElement('option');
+            option.innerText = s.state_name;
+            option.value = s.state_id;
             statebody.appendChild(option);
+          });
+
         });
-        
-      });
     }
 
-    function cityselect(){
-        let stateid=document.getElementById('state').value;
-        let option
-        fetch(`/getcity?state=${stateid}`)
-        .then(function(r){
+    function cityselect() {
+      let stateid = document.getElementById('state').value;
+      let option
+      fetch(`/getcity?state=${stateid}`)
+        .then(function (r) {
           return r.json();
         })
-        .then(function(city){
-          let citybody=document.getElementById("city");
-          citybody.innerHTML="";
-           option = document.createElement("option");
-           option.innerText="Select..";
-           option.disabled=true;
-           option.selected=true;
-            citybody.appendChild(option);
-          city.forEach(cty=>{
+        .then(function (city) {
+          let citybody = document.getElementById("city");
+          citybody.innerHTML = "";
+          option = document.createElement("option");
+          option.innerText = "Select..";
+          option.value="#";
+          option.disabled = true;
+          option.selected = true;
+          citybody.appendChild(option);
+          city.forEach(cty => {
             option = document.createElement("option");
-            option.innerText=cty.city_name;
-            option.value=cty.city_id;
+            option.innerText = cty.city_name;
+            option.value = cty.city_id;
             citybody.appendChild(option);
           });
         });
 
     }
+
     function addlangstatus() {
-     
+
       let language_checkbox_id;
       for (let p = 0; p < langarray.length; p++) {
-        language_checkbox_id=`${langarray[p].language_name}lang`;
-        if(!document.getElementById(language_checkbox_id).checked){
-                   continue;
+        language_checkbox_id = `${langarray[p].language_name}lang`;
+        if (!document.getElementById(language_checkbox_id).checked) {
+          continue;
         }
-        
+
         let readid = `${langarray[p].language_name}read`;
         let writeid = `${langarray[p].language_name}write`;
         let speakid = `${langarray[p].language_name}speak`;
@@ -462,39 +508,39 @@
         } else {
           langarray[p].speaklang = false;
         }
-          languagearray.push(langarray[p]);
+        languagearray.push(langarray[p]);
       }
       document.getElementById('langarray').value = JSON.stringify(languagearray);
     }
 
     function addtechstatus() {
-       
+
       let technology_checkbox_id;
       for (let p = 0; p < techarray.length; p++) {
-        technology_checkbox_id=`${techarray[p].technology_name}tech`;
-        if(!document.getElementById(technology_checkbox_id).checked){
-                   continue;
+        technology_checkbox_id = `${techarray[p].technology_name}tech`;
+        if (!document.getElementById(technology_checkbox_id).checked) {
+          continue;
         }
-        
+
 
         let beginer = `${techarray[p].technology_name}beginer`;
         let mideator = `${techarray[p].technology_name}mideator`;
         let expert = `${techarray[p].technology_name}expert`;
         if (document.getElementById(beginer).checked) {
           techarray[p].level = "beginer";
-        }else if(document.getElementById(mideator).checked){
+        } else if (document.getElementById(mideator).checked) {
           techarray[p].level = "mideator";
-        }else if(document.getElementById(expert).checked){
-           techarray[p].level = "expert";
+        } else if (document.getElementById(expert).checked) {
+          techarray[p].level = "expert";
         }
-       
-          technologyarray.push(techarray[p]);
+
+        technologyarray.push(techarray[p]);
       }
       document.getElementById('techarray').value = JSON.stringify(technologyarray);
     }
 
     function fname_lnamevalid() {
-                    
+
       let fname = document.getElementById("fname").value;
       let lname = document.getElementById("lname").value;
       let onlychar = /^[A-Za-z ]+$/;
@@ -564,6 +610,38 @@
       return true;
     }
 
+    function countryvalid(){
+     let country= document.getElementById("country").value;
+     console.log("country = "+country);
+      if(country=="#"){
+        alert("please select country..");
+        return false;
+      }
+
+      return true;
+    }
+
+    function statevalid(){
+     let state= document.getElementById("state").value;
+     
+      if(state=="#"){
+        alert("please select state..");
+        return false;
+      }
+
+      return true;
+    }
+
+    function cityvalid(){
+     let city= document.getElementById("city").value;
+     
+      if(city=="#"){
+        alert("please select city..");
+        return false;
+      }
+
+      return true;
+    }
     function zipvalid() {
       let zipcode = document.getElementById("zipcode").value;
       let onlyzipcode = /^[0-9]{6}/;
@@ -579,19 +657,7 @@
       return true;
     }
 
-    function cityvalid() {
-      let onlychar = /^[A-Za-z ]+$/;
-      let city = document.getElementById("city").value;
-      if (designation.trim() == "") {
-        alert("City is required..");
-        return false;
-      }
-      if (!onlychar.test(city)) {
-        alert("Enter valid city name..")
-        return false;
-      }
-      return true;
-    }
+   
     function dobvalid() {
       let dob = document.getElementById("dob").value;
       if (dob.trim() == "") {
@@ -759,18 +825,32 @@
       return true;
     }
 
-    function languagevalid(){
-      
-      s.forEach(l=>{
-        if(document.getElementById(`${l.language_name}lang`).checked){
-          if(document.getElementById(`${l.language_name}read`).checked || document.getElementById(`${l.language_name}write`).checked || document.getElementById(`${l.language_name}speak`).checked){
-            return true;
-          }else{
-            alert(`require ${l.language_name} language..`);
+    function languagevalid() {
+
+      for(let i=0;i<s.length;i++){
+        if (document.getElementById(`${s[i].language_name}lang`).checked) {
+          if (!document.getElementById(`${s[i].language_name}read`).checked && !document.getElementById(`${s[i].language_name}write`).checked && !document.getElementById(`${s[i].language_name}speak`).checked) {
+            alert(`require ${s[i].language_name} language..`);
+            return false;
+          } 
+        }
+    
+      }
+      return true;
+    }
+
+    function technologyvalid() {
+      for(let j=0;j<technologys.length;j++){
+       
+        if (document.getElementById(`${technologys[j].technology_name}tech`).checked) {
+          if (!document.getElementById(`${technologys[j].technology_name}beginer`).checked && !document.getElementById(`${technologys[j].technology_name}mideator`).checked && !document.getElementById(`${technologys[j].technology_name}expert`).checked){
+            alert(`require ${technologys[j].technology_name} technology..`); 
             return false;
           }
         }
-      });
+      }
+
+      return true;
     }
     // function addlanguage() {
     //   let addlang = {};
@@ -840,6 +920,15 @@
     //   }
 
     // }
+
+    function locationvalid(){
+      console.log(document.getElementById("location").value);
+      if(document.getElementById("location").value=="#"){
+        console.log("Please select Prefered Location..");
+        return false;
+      }
+      return true;
+    }
 
     function addtechnology() {
       let addtech = {};
@@ -919,55 +1008,55 @@
 
       let div = document.createElement("div");
       div.id = "edu" + j;
-     
 
-      
+
+
       let coursename = document.createElement("label");
       coursename.textContent = "Course Name";
-      coursename.style.marginRight="5px"
+      coursename.style.marginRight = "5px"
       let coursenameinput = document.createElement("input");
       coursenameinput.name = "coursename[]";
       coursenameinput.id = "coursename" + j;
-      coursenameinput.style.marginRight="55px";
+      coursenameinput.style.marginRight = "55px";
 
       let university = document.createElement("label");
-      university.style.marginRight="5px"
+      university.style.marginRight = "5px"
       university.textContent = "University/Board";
       let universityinput = document.createElement("input");
       universityinput.name = "university[]";
       universityinput.id = "university" + j;
-      universityinput.style.marginRight="55px";
+      universityinput.style.marginRight = "55px";
 
       let passingyear = document.createElement("label");
-      passingyear.style.marginRight="5px"
+      passingyear.style.marginRight = "5px"
       passingyear.textContent = "Passing Year";
       let passingyearinput = document.createElement("input");
       passingyearinput.name = "passingyear[]";
       passingyearinput.id = "passingyear" + j;
-      passingyearinput.style.marginRight="55px";
+      passingyearinput.style.marginRight = "55px";
 
       let percentage = document.createElement("label");
-      percentage.style.marginRight="5px"
+      percentage.style.marginRight = "5px"
       percentage.textContent = "Percentage";
       let percentageinput = document.createElement("input");
       percentageinput.name = "percentage[]";
       percentageinput.id = "percentage" + j;
       percentageinput.style.width = "3%";
-      let remvbutton=document.createElement("button");
-      remvbutton.innerText="Remove";
-      remvbutton.style.borderRadius="5px";
-      remvbutton.style.border='none';
-      remvbutton.type="button";
-      remvbutton.style.backgroundColor="red";
-      remvbutton.id="rmv"+j;
-      remvbutton.style.textAlign="center";
-      remvbutton.addEventListener('click',(e)=>{
-        let rowid=e.target.closest("div").id;
+      let remvbutton = document.createElement("button");
+      remvbutton.innerText = "Remove";
+      remvbutton.style.borderRadius = "5px";
+      remvbutton.style.border = 'none';
+      remvbutton.type = "button";
+      remvbutton.style.backgroundColor = "red";
+      remvbutton.id = "rmv" + j;
+      remvbutton.style.textAlign = "center";
+      remvbutton.addEventListener('click', (e) => {
+        let rowid = e.target.closest("div").id;
         removerow(rowid);
       });
-      
-      
-     
+
+
+
 
       div.appendChild(coursename);
       div.appendChild(coursenameinput);
@@ -982,20 +1071,20 @@
       div.appendChild(percentageinput);
 
       div.appendChild(remvbutton);
-       
+
       let education = document.getElementById("education");
       education.appendChild(div);
-     
+
       j++;
-       
+
     }
-    function removerow(divid){
-    if(window.confirm("are you sure..")){
-       document.getElementById(divid).remove();
-    } 
-     
-     
-     
+    function removerow(divid) {
+      if (window.confirm("are you sure..")) {
+        document.getElementById(divid).remove();
+      }
+
+
+
     }
     // function removeexperience() {
     //   if (i > 1) {
@@ -1013,36 +1102,36 @@
 
 
       let namelabel = document.createElement("label");
-      namelabel.style.marginRight="5px"
+      namelabel.style.marginRight = "5px"
       namelabel.textContent = "Company name";
       let nameinput = document.createElement("input");
       nameinput.type = "text";
       nameinput.name = "companyname[]";
       nameinput.id = "company" + i;
-      nameinput.style.marginRight="55px";
+      nameinput.style.marginRight = "55px";
 
 
       let designation = document.createElement("label");
-      designation.style.marginRight="5px"
+      designation.style.marginRight = "5px"
       designation.textContent = "Designation";
       let designationinput = document.createElement("input");
       designationinput.name = "designation[]";
       designationinput.id = "designation" + i;
-      designationinput.style.marginRight="55px";
+      designationinput.style.marginRight = "55px";
 
 
       let fromdate = document.createElement("label");
-      fromdate.style.marginRight="5px"
+      fromdate.style.marginRight = "5px"
       fromdate.textContent = "From";
       let fromdateinput = document.createElement("input");
       fromdateinput.type = "date";
       fromdateinput.name = "fromdate[]";
       fromdateinput.id = "fromdate" + i;
-      fromdateinput.style.marginRight="55px";
+      fromdateinput.style.marginRight = "55px";
 
 
       let todate = document.createElement("label");
-      todate.style.marginRight="5px";
+      todate.style.marginRight = "5px";
       todate.textContent = "To";
       let todateinput = document.createElement("input");
       todateinput.type = "date";
@@ -1050,17 +1139,17 @@
       todateinput.id = "todate" + i;
 
 
-       let remvbutton=document.createElement("button");
-      remvbutton.innerText="Remove";
-      remvbutton.style.borderRadius="5px";
-      remvbutton.style.border='none';
-      remvbutton.type="button";
-      remvbutton.style.backgroundColor="red";
-      remvbutton.id="rmvexp"+j;
-      remvbutton.style.textAlign="center";
-      remvbutton.addEventListener('click',(e)=>{
-        let rowid=e.target.closest("div").id;
-        
+      let remvbutton = document.createElement("button");
+      remvbutton.innerText = "Remove";
+      remvbutton.style.borderRadius = "5px";
+      remvbutton.style.border = 'none';
+      remvbutton.type = "button";
+      remvbutton.style.backgroundColor = "red";
+      remvbutton.id = "rmvexp" + j;
+      remvbutton.style.textAlign = "center";
+      remvbutton.addEventListener('click', (e) => {
+        let rowid = e.target.closest("div").id;
+
         removerow(rowid);
       });
 
@@ -1083,7 +1172,7 @@
       i++;
     }
 
-   
+
 
     s.forEach(language => {
       const lang = document.getElementById(`${language.language_name}lang`);
@@ -1103,31 +1192,31 @@
         }
       });
     });
-    
-    const technologys=JSON.parse('<%-JSON.stringify(technology)%>');
-    technologys.forEach(tech=>{
-      const techid=document.getElementById(`${tech.technology_name}tech`);
-      techid.addEventListener('click',() =>{
-           if (techid.checked) {
+
+
+    technologys.forEach(tech => {
+      const techid = document.getElementById(`${tech.technology_name}tech`);
+      techid.addEventListener('click', () => {
+        if (techid.checked) {
           document.getElementById(`${tech.technology_name}beginer`).disabled = false;
           document.getElementById(`${tech.technology_name}mideator`).disabled = false;
           document.getElementById(`${tech.technology_name}expert`).disabled = false;
         } else {
-           document.getElementById(`${tech.technology_name}beginer`).checked = false;
+          document.getElementById(`${tech.technology_name}beginer`).checked = false;
           document.getElementById(`${tech.technology_name}mideator`).checked = false;
           document.getElementById(`${tech.technology_name}expert`).checked = false;
 
-           document.getElementById(`${tech.technology_name}beginer`).disabled = true;
+          document.getElementById(`${tech.technology_name}beginer`).disabled = true;
           document.getElementById(`${tech.technology_name}mideator`).disabled = true;
           document.getElementById(`${tech.technology_name}expert`).disabled = true;
         }
       });
 
-      
+
     })
 
 
-   
+
   </script>
 </body>
 
